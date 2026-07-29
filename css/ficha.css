@@ -1,0 +1,1141 @@
+/* ===== PÁGINA DE FICHAS ===== */
+.ficha-page {
+    padding: 6rem 0 3rem;
+    background: #f0f4f8;
+    min-height: 100vh;
+}
+
+/* ===== CABEÇALHO ===== */
+.ficha-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 2rem 1rem;
+    background: linear-gradient(135deg, #0A1628 0%, #1A2A4A 100%);
+    border-radius: 16px;
+    border: 2px solid #D4A017;
+    position: relative;
+    overflow: hidden;
+}
+
+.ficha-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 50%, rgba(212, 160, 23, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.ficha-header-ornament {
+    font-size: 1.8rem;
+    color: #D4A017;
+    letter-spacing: 8px;
+    margin-bottom: 0.3rem;
+    opacity: 0.6;
+}
+
+.ficha-header h1 {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-weight: 900;
+    color: #D4A017;
+    font-size: 2.8rem;
+    letter-spacing: 6px;
+    text-shadow: 0 0 30px rgba(212, 160, 23, 0.2);
+    position: relative;
+}
+
+.ficha-header p {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    color: #8aa0b8;
+    font-size: 0.95rem;
+    margin-top: 0.5rem;
+    letter-spacing: 2px;
+    position: relative;
+}
+
+.ficha-header-divider {
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(to right, transparent, #D4A017, transparent);
+    margin: 1rem auto 0;
+    position: relative;
+}
+
+/* ===== SEÇÕES ===== */
+.ficha-section {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 20px rgba(10, 22, 40, 0.08);
+    border-left: 4px solid #D4A017;
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.ficha-section:hover {
+    box-shadow: 0 8px 32px rgba(10, 22, 40, 0.12);
+    transform: translateY(-2px);
+}
+
+/* ===== TÍTULOS DAS SEÇÕES ===== */
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1.8rem;
+}
+
+.section-ornament {
+    font-size: 1.2rem;
+    color: #D4A017;
+    opacity: 0.5;
+    font-weight: 300;
+}
+
+.section-title h2 {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-weight: 700;
+    color: #0A1628;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.section-title h2::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 2px;
+    background: #D4A017;
+    margin: 0.3rem 0 0;
+}
+
+.section-title .pontos-pericias {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: #4a5a6a;
+    margin-left: auto;
+    letter-spacing: 1px;
+}
+
+.section-title .pontos-pericias strong {
+    font-size: 1.1rem;
+    color: #D4A017;
+    font-weight: 700;
+}
+
+/* ===== TOPO: FOTO + NOME/JOGADOR ===== */
+.ficha-topo {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    align-items: stretch;
+}
+
+/* ===== PERFIL ===== */
+.ficha-perfil {
+    flex: 0 0 40%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8fafc;
+    border-radius: 12px;
+    border: 2px dashed #dce4ec;
+    padding: 1rem;
+    transition: border-color 0.3s;
+    min-height: 200px;
+}
+
+.ficha-perfil:hover {
+    border-color: #D4A017;
+}
+
+.perfil-imagem {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    flex-shrink: 0;
+}
+
+.perfil-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #D4A017;
+    background: #0A1628;
+    display: block;
+}
+
+.perfil-upload-btn {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0A1628;
+    color: #D4A017;
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 0.55rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    cursor: pointer;
+    border: 1px solid #D4A017;
+    transition: background 0.3s, color 0.3s;
+    white-space: nowrap;
+}
+
+.perfil-upload-btn:hover {
+    background: #D4A017;
+    color: #0A1628;
+}
+
+#perfil-upload {
+    display: none;
+}
+
+.perfil-remove-btn {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: none;
+    background: #8b1a1a;
+    color: #ffffff;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.perfil-remove-btn:hover {
+    background: #a52222;
+    transform: scale(1.1);
+}
+
+/* ===== NOME E JOGADOR ===== */
+.ficha-nome-jogador {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.2rem;
+    padding: 0 0.5rem;
+}
+
+.ficha-nome-jogador .campo {
+    width: 100%;
+}
+
+.ficha-nome-jogador .campo label {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-weight: 500;
+    font-size: 0.7rem;
+    color: #4A8DB7;
+    margin-bottom: 0.3rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.ficha-nome-jogador .campo input {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    padding: 0.7rem 1rem;
+    border: 2px solid #e8edf3;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    background: #fafbfc;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    color: #0A1628;
+    width: 100%;
+}
+
+.ficha-nome-jogador .campo input:focus {
+    outline: none;
+    border-color: #D4A017;
+    box-shadow: 0 0 0 4px rgba(212, 160, 23, 0.1);
+}
+
+.ficha-nome-jogador .campo input::placeholder {
+    color: #b0c0d0;
+    font-size: 0.9rem;
+}
+
+/* ===== GRIDs ===== */
+.ficha-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+}
+
+/* ===== CAMPOS ===== */
+.campo {
+    display: flex;
+    flex-direction: column;
+}
+
+.campo label {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-weight: 500;
+    font-size: 0.7rem;
+    color: #4A8DB7;
+    margin-bottom: 0.3rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.campo input,
+.campo select {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    padding: 0.7rem 1rem;
+    border: 2px solid #e8edf3;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background: #fafbfc;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    color: #0A1628;
+    width: 100%;
+}
+
+.campo input:focus,
+.campo select:focus {
+    outline: none;
+    border-color: #D4A017;
+    box-shadow: 0 0 0 4px rgba(212, 160, 23, 0.1);
+}
+
+.campo input::placeholder {
+    color: #b0c0d0;
+    font-size: 0.85rem;
+}
+
+.campo select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234A8DB7' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    padding-right: 2.5rem;
+    cursor: pointer;
+}
+
+.campo select:hover {
+    border-color: #D4A017;
+}
+
+/* ===== SELECT COM ÍCONE ===== */
+.campo-select-com-imagem {
+    position: relative;
+}
+
+.select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.select-com-imagem {
+    padding-left: 3.2rem !important;
+    padding-right: 2.5rem !important;
+    width: 100%;
+    min-height: 48px;
+}
+
+.select-preview {
+    position: absolute;
+    left: 0.6rem;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    z-index: 2;
+}
+
+.select-icon {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    border-radius: 4px;
+    background: #f0f4f8;
+    border: 1px solid #dce4ec;
+    padding: 2px;
+    transition: border-color 0.3s;
+    display: block;
+}
+
+.select-com-imagem:focus+.select-preview .select-icon,
+.select-com-imagem:focus~.select-preview .select-icon {
+    border-color: #D4A017;
+    box-shadow: 0 0 0 2px rgba(212, 160, 23, 0.2);
+}
+
+/* ===== ATRIBUTOS DA CLASSE ===== */
+.atributos-classe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 0.8rem;
+}
+
+.atributo-classe {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #f8fafc;
+    padding: 1rem 0.5rem;
+    border-radius: 10px;
+    border: 2px solid #e8edf3;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    cursor: default;
+}
+
+.atributo-classe:hover {
+    border-color: #D4A017;
+    transform: translateY(-4px);
+    box-shadow: 0 4px 16px rgba(212, 160, 23, 0.15);
+}
+
+.atributo-classe-label {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-weight: 600;
+    font-size: 0.6rem;
+    color: #4A8DB7;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.atributo-classe-valor {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: #D4A017;
+    margin-top: 0.2rem;
+    transition: color 0.3s;
+}
+
+.atributo-classe:hover .atributo-classe-valor {
+    color: #F0C040;
+}
+
+/* ===== PERÍCIAS ===== */
+.pericias-descricao {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 0.75rem;
+    color: #4a5a6a;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.5px;
+    padding: 0.5rem 1rem;
+    background: #f8fafc;
+    border-radius: 8px;
+    border-left: 3px solid #D4A017;
+}
+
+.pericias-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.2rem;
+}
+
+.pericia-categoria {
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    border: 1px solid #e8edf3;
+    transition: border-color 0.3s;
+}
+
+.pericia-categoria:hover {
+    border-color: #D4A017;
+}
+
+.pericia-categoria-titulo {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    color: #4A8DB7;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.6rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid #e8edf3;
+}
+
+.pericia {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.2rem 0.2rem;
+    border-radius: 4px;
+    gap: 0.3rem;
+}
+
+.pericia:hover {
+    background: rgba(212, 160, 23, 0.05);
+}
+
+.pericia label {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-weight: 400;
+    font-size: 0.7rem;
+    color: #0A1628;
+    flex: 0 0 70px;
+    cursor: default;
+}
+
+.pericia-valores {
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+.pericia-bonus {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #4A8DB7;
+    min-width: 24px;
+    text-align: center;
+}
+
+.pericia-valor {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    width: 36px;
+    text-align: center;
+    padding: 0.15rem;
+    border: 2px solid #dce4ec;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: #ffffff;
+    color: #0A1628;
+}
+
+.pericia-valor:focus {
+    outline: none;
+    border-color: #D4A017;
+}
+
+.pericia-valor::-webkit-inner-spin-button,
+.pericia-valor::-webkit-outer-spin-button {
+    opacity: 0.4;
+}
+
+.pericia-total {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #D4A017;
+    min-width: 28px;
+    text-align: center;
+}
+
+/* ===== BOTÕES ===== */
+.ficha-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    justify-content: center;
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(10, 22, 40, 0.08);
+    border-top: 3px solid #D4A017;
+}
+
+.ficha-acoes .btn {
+    min-width: 130px;
+    text-align: center;
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    padding: 0.8rem 1.5rem;
+    border-radius: 30px;
+    border: none;
+    background: #0A1628;
+    color: #ffffff;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+.ficha-acoes .btn:hover {
+    transform: scale(1.04);
+    box-shadow: 0 4px 20px rgba(10, 22, 40, 0.2);
+}
+
+.ficha-acoes .btn:active {
+    transform: scale(0.96);
+}
+
+.ficha-acoes .btn-danger {
+    background: #8b1a1a;
+}
+
+.ficha-acoes .btn-danger:hover {
+    background: #a52222;
+    box-shadow: 0 4px 20px rgba(139, 26, 26, 0.3);
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 768px) {
+    .ficha-page {
+        padding: 5rem 0 2rem;
+    }
+
+    .ficha-header {
+        padding: 1.5rem 1rem;
+    }
+
+    .ficha-header h1 {
+        font-size: 2rem;
+        letter-spacing: 3px;
+    }
+
+    .ficha-topo {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .ficha-perfil {
+        flex: 0 0 auto;
+        width: 100%;
+        min-height: 120px;
+        padding: 1rem;
+    }
+
+    .perfil-imagem {
+        width: 130px;
+        height: 130px;
+    }
+
+    .ficha-nome-jogador {
+        width: 100%;
+        padding: 0;
+    }
+
+    .ficha-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .ficha-section {
+        padding: 1.2rem;
+    }
+
+    .atributos-classe-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .pericias-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .ficha-acoes .btn {
+        min-width: 110px;
+        font-size: 0.8rem;
+        padding: 0.6rem 1.2rem;
+    }
+
+    .select-com-imagem {
+        padding-left: 2.8rem !important;
+    }
+
+    .select-preview {
+        left: 0.4rem;
+        width: 28px;
+        height: 28px;
+    }
+
+    .select-icon {
+        width: 24px;
+        height: 24px;
+    }
+
+    .pericia label {
+        flex: 0 0 55px;
+        font-size: 0.65rem;
+    }
+
+    .pericia-valor {
+        width: 32px;
+        font-size: 0.7rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .ficha-header h1 {
+        font-size: 1.6rem;
+        letter-spacing: 2px;
+    }
+
+    .ficha-header p {
+        font-size: 0.8rem;
+    }
+
+    .perfil-imagem {
+        width: 110px;
+        height: 110px;
+    }
+
+    .atributos-classe-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pericias-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ficha-acoes {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.6rem;
+    }
+
+    .ficha-acoes .btn {
+        min-width: unset;
+        width: 100%;
+    }
+
+    .section-title h2 {
+        font-size: 1.1rem;
+    }
+
+    .section-title .pontos-pericias {
+        font-size: 0.65rem;
+    }
+}
+
+/* Adicione ao final do arquivo ficha.css */
+
+/* ===== MAGIAS ===== */
+.magias-descricao {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 0.75rem;
+    color: #4a5a6a;
+    margin-bottom: 1rem;
+    letter-spacing: 0.5px;
+    padding: 0.5rem 1rem;
+    background: #f8fafc;
+    border-radius: 8px;
+    border-left: 3px solid #D4A017;
+}
+
+.campo-textarea {
+    width: 100%;
+}
+
+.campo-textarea textarea {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    padding: 0.8rem 1rem;
+    border: 2px solid #e8edf3;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background: #fafbfc;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    color: #0A1628;
+    width: 100%;
+    resize: vertical;
+    min-height: 150px;
+    line-height: 1.8;
+}
+
+.campo-textarea textarea:focus {
+    outline: none;
+    border-color: #D4A017;
+    box-shadow: 0 0 0 4px rgba(212, 160, 23, 0.1);
+}
+
+.campo-textarea textarea::placeholder {
+    color: #b0c0d0;
+    font-size: 0.85rem;
+    line-height: 1.8;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 768px) {
+    .campo-textarea textarea {
+        font-size: 0.8rem;
+        min-height: 120px;
+    }
+}
+
+/* Adicione ao final do arquivo ficha.css */
+
+/* ===== HABILIDADES ===== */
+.habilidades-descricao {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 0.75rem;
+    color: #4a5a6a;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.5px;
+    padding: 0.5rem 1rem;
+    background: #f8fafc;
+    border-radius: 8px;
+    border-left: 3px solid #D4A017;
+}
+
+.habilidades-descricao strong {
+    color: #D4A017;
+}
+
+.habilidades-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.habilidades-categoria {
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 1rem;
+    border: 1px solid #e8edf3;
+    transition: border-color 0.3s;
+}
+
+.habilidades-categoria:hover {
+    border-color: #D4A017;
+}
+
+.habilidades-categoria-titulo {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #0A1628;
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid #e8edf3;
+}
+
+.habilidades-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 0.8rem;
+}
+
+.habilidades-vazio {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 0.8rem;
+    color: #b0c0d0;
+    text-align: center;
+    padding: 1rem;
+    grid-column: 1 / -1;
+}
+
+.habilidade-card {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    border: 2px solid #e8edf3;
+    cursor: pointer;
+    transition: border-color 0.3s, transform 0.2s, box-shadow 0.3s;
+    position: relative;
+}
+
+.habilidade-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(10, 22, 40, 0.1);
+}
+
+.habilidade-card.selecionada {
+    border-color: #D4A017;
+    background: rgba(212, 160, 23, 0.05);
+    box-shadow: 0 0 0 2px rgba(212, 160, 23, 0.2);
+}
+
+.habilidade-card.selecionada::after {
+    content: '✓';
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 24px;
+    height: 24px;
+    background: #D4A017;
+    color: #0A1628;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.habilidade-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.3rem;
+}
+
+.habilidade-nome {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #0A1628;
+}
+
+.habilidade-tipo {
+    font-size: 0.7rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.habilidade-tipo.racial {
+    background: rgba(74, 141, 183, 0.15);
+    color: #4A8DB7;
+}
+
+.habilidade-tipo.normal {
+    background: rgba(10, 22, 40, 0.1);
+    color: #0A1628;
+}
+
+.habilidade-tipo.especial {
+    background: rgba(212, 160, 23, 0.15);
+    color: #D4A017;
+}
+
+.habilidade-card-body {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.8rem;
+    font-size: 0.7rem;
+    color: #4a5a6a;
+}
+
+.habilidade-card-body span {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+}
+
+.habilidade-dano {
+    color: #8b1a1a;
+    font-weight: 600;
+}
+
+.habilidade-elemento {
+    color: #4A8DB7;
+    font-weight: 600;
+}
+
+.habilidade-alvo {
+    color: #0A1628;
+}
+
+.habilidade-custo {
+    color: #D4A017;
+    font-weight: 600;
+}
+
+.habilidade-descricao {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 0.7rem;
+    color: #4a5a6a;
+    margin: 0.3rem 0 0;
+    width: 100%;
+    line-height: 1.4;
+}
+
+.habilidade-condicao {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 0.65rem;
+    color: #8b1a1a;
+    margin: 0.2rem 0 0;
+    width: 100%;
+    font-weight: 600;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 768px) {
+    .habilidades-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .habilidade-card {
+        padding: 0.6rem 0.8rem;
+    }
+
+    .habilidade-nome {
+        font-size: 0.8rem;
+    }
+}
+
+/* Adicione ao final do arquivo ficha.css */
+
+/* ===== EQUIPAMENTOS ===== */
+.equipamentos-descricao {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 0.75rem;
+    color: #4a5a6a;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.5px;
+    padding: 0.5rem 1rem;
+    background: #f8fafc;
+    border-radius: 8px;
+    border-left: 3px solid #D4A017;
+}
+
+.equipamentos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.equipamentos-vazio {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 0.85rem;
+    color: #b0c0d0;
+    text-align: center;
+    padding: 2rem;
+    grid-column: 1 / -1;
+    background: #f8fafc;
+    border-radius: 8px;
+    border: 2px dashed #dce4ec;
+}
+
+.equipamento-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 1rem;
+    border: 2px solid #e8edf3;
+    transition: border-color 0.3s, transform 0.2s, box-shadow 0.3s;
+}
+
+.equipamento-card:hover {
+    border-color: #D4A017;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(10, 22, 40, 0.08);
+}
+
+.equipamento-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid #e8edf3;
+}
+
+.equipamento-numero {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-weight: 600;
+    font-size: 0.7rem;
+    color: #4A8DB7;
+    letter-spacing: 1px;
+}
+
+.equipamento-acoes {
+    display: flex;
+    gap: 0.3rem;
+}
+
+.btn-equipamento-editar,
+.btn-equipamento-excluir {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 0.8rem;
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.btn-equipamento-editar:hover {
+    background: rgba(74, 141, 183, 0.15);
+}
+
+.btn-equipamento-excluir:hover {
+    background: rgba(139, 26, 26, 0.15);
+}
+
+.equipamento-conteudo {
+    width: 100%;
+}
+
+.equipamento-textarea {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    width: 100%;
+    min-height: 80px;
+    padding: 0.6rem 0.8rem;
+    border: 2px solid #e8edf3;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    background: #fafbfc;
+    transition: border-color 0.3s;
+    color: #0A1628;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.equipamento-textarea:focus {
+    outline: none;
+    border-color: #D4A017;
+    box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.1);
+}
+
+.btn-equipamento-add {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-weight: 600;
+    font-size: 0.75rem;
+    color: #D4A017;
+    background: transparent;
+    border: 2px solid #D4A017;
+    border-radius: 20px;
+    padding: 0.3rem 1rem;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+    margin-left: auto;
+}
+
+.btn-equipamento-add:hover {
+    background: #D4A017;
+    color: #0A1628;
+}
+
+/* ===== HISTÓRIA ===== */
+.historia-descricao {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 0.75rem;
+    color: #4a5a6a;
+    margin-bottom: 1rem;
+    letter-spacing: 0.5px;
+    padding: 0.5rem 1rem;
+    background: #f8fafc;
+    border-radius: 8px;
+    border-left: 3px solid #D4A017;
+}
+
+/* ===== OBSERVAÇÕES ===== */
+.observacoes-descricao {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 0.75rem;
+    color: #4a5a6a;
+    margin-bottom: 1rem;
+    letter-spacing: 0.5px;
+    padding: 0.5rem 1rem;
+    background: #f8fafc;
+    border-radius: 8px;
+    border-left: 3px solid #D4A017;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 768px) {
+    .equipamentos-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .equipamentos-grid {
+        grid-template-columns: 1fr;
+    }
+}

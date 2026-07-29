@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficha do Invocador - Power Eyes</title>
+
+    <!-- Google Fonts - Cinzel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+    <link rel="shortcut icon" type="image/png" href="../assets/icons/favicon.png">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/ficha.css">
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header id="main-header">
+        <div class="container">
+            <div class="logo">
+                <img src="../assets/icons/logo.png" alt="Eldar Atlas" class="logo-icon">
+                <div>
+                    <h1>Eldar Atlas</h1>
+                    <span class="subtitle">O guia do mundo dos Invocadores</span>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="#">Mapas</a></li>
+                    <li><a href="#">Raças</a></li>
+                    <li><a href="#">Classes</a></li>
+                    <li><a href="fichas.html" class="active">Fichas</a></li>
+                    <li><a href="simulador.html">Simulador</a></li>
+                    <li><a href="manual.html">Manual</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PÁGINA DE FICHAS -->
+    <main class="ficha-page">
+        <div class="container">
+
+            <!-- CABEÇALHO -->
+            <div class="ficha-header">
+                <div class="ficha-header-ornament">✦</div>
+                <h1>Ficha do Invocador</h1>
+                <p>Sistema Power Eyes — registre seu herói e prepare-se para a jornada</p>
+                <div class="ficha-header-divider"></div>
+            </div>
+
+            <!-- INFORMAÇÕES BÁSICAS -->
+            <section class="ficha-section">
+                <div class="section-title">
+                    <span class="section-ornament">◈</span>
+                    <h2>Identidade do Herói</h2>
+                </div>
+
+                <!-- TOPO: FOTO + NOME/JOGADOR -->
+                <div class="ficha-topo">
+                    <div class="ficha-perfil">
+                        <div class="perfil-imagem">
+                            <img id="perfil-preview" src="../assets/icons/null.png" alt="Foto do Personagem">
+                            <label for="perfil-upload" class="perfil-upload-btn">Alterar Foto</label>
+                            <input type="file" id="perfil-upload" accept="image/*">
+                            <button class="perfil-remove-btn" id="perfil-remove-btn">✕</button>
+                        </div>
+                    </div>
+                    <div class="ficha-nome-jogador">
+                        <div class="campo">
+                            <label for="personagem">Nome do Personagem</label>
+                            <input type="text" id="personagem" placeholder="Ex: Aric, o Andarilho">
+                        </div>
+                        <div class="campo">
+                            <label for="jogador">Nome do Jogador</label>
+                            <input type="text" id="jogador" placeholder="Seu nome aqui">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ficha-grid-2">
+                    <div class="campo campo-select-com-imagem">
+                        <label for="raca">Raça</label>
+                        <div class="select-wrapper">
+                            <select id="raca" class="select-com-imagem">
+                                <option value="">— Selecione —</option>
+                                <option value="elfo" data-icon="../assets/icons/racas/elfo.png">Elfo</option>
+                                <option value="fada" data-icon="../assets/icons/racas/fada.png">Fada</option>
+                                <option value="yangylien" data-icon="../assets/icons/racas/yangylien.png">Yangylien</option>
+                                <option value="trabokaka" data-icon="../assets/icons/racas/trabokaka.png">Trabokaka</option>
+                                <option value="natfar" data-icon="../assets/icons/racas/natfar.png">Natfar</option>
+                                <option value="gsonae" data-icon="../assets/icons/racas/gsonae.png">Gsonae</option>
+                                <option value="dragkkar" data-icon="../assets/icons/racas/dragkkar.png">Dragkkar</option>
+                            </select>
+                            <div class="select-preview">
+                                <img src="../assets/icons/null.png" alt="" class="select-icon" id="preview-raca">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CLASSE COM ÍCONE -->
+                    <div class="campo campo-select-com-imagem">
+                        <label for="classe">Classe</label>
+                        <div class="select-wrapper">
+                            <select id="classe" class="select-com-imagem">
+                                <option value="">— Selecione —</option>
+                                <option value="tank" data-icon="../assets/icons/classes/tank.png">Tank</option>
+                                <option value="lutador" data-icon="../assets/icons/classes/lutador.png">Lutador</option>
+                                <option value="assassino" data-icon="../assets/icons/classes/assassino.png">Assassino</option>
+                                <option value="artilheiro" data-icon="../assets/icons/classes/artilheiro.png">Artilheiro</option>
+                                <option value="suporte" data-icon="../assets/icons/classes/suporte.png">Suporte</option>
+                            </select>
+                            <div class="select-preview">
+                                <img src="../assets/icons/null.png" alt="" class="select-icon" id="preview-classe">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="campo campo-select-com-imagem">
+                        <label for="vinculo">Vínculo Mágico</label>
+                        <div class="select-wrapper">
+                            <select id="vinculo" class="select-com-imagem">
+                                <option value="">— Selecione —</option>
+                                <option value="mago" data-icon="../assets/icons/null.png">Mago (Mente)</option>
+                                <option value="feiticeiro" data-icon="../assets/icons/null.png">Feiticeiro (Corpo)</option>
+                                <option value="bruxo" data-icon="../assets/icons/null.png">Bruxo (Alma)</option>
+                                <option value="canalizador" data-icon="../assets/icons/null.png">Canalizador (Externo)</option>
+                                <option value="desvinculado" data-icon="../assets/icons/null.png">Desvinculado</option>
+                            </select>
+                            <div class="select-preview">
+                                <img src="../assets/icons/null.png" alt="" class="select-icon" id="preview-vinculo">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="campo campo-select-com-imagem">
+                        <label for="elemento-primario">Elemento Primário</label>
+                        <div class="select-wrapper">
+                            <select id="elemento-primario" class="select-com-imagem">
+                                <option value="">— Selecione —</option>
+                                <option value="normal" data-icon="../assets/icons/null.png">Normal</option>
+                                <option value="fogo" data-icon="../assets/icons/null.png">Fogo</option>
+                                <option value="agua" data-icon="../assets/icons/null.png">Água</option>
+                                <option value="ar" data-icon="../assets/icons/null.png">Ar</option>
+                                <option value="terra" data-icon="../assets/icons/null.png">Terra</option>
+                                <option value="luz" data-icon="../assets/icons/null.png">Luz</option>
+                                <option value="sombra" data-icon="../assets/icons/null.png">Sombra</option>
+                                <option value="raio" data-icon="../assets/icons/null.png">Raio</option>
+                                <option value="lava" data-icon="../assets/icons/null.png">Lava</option>
+                                <option value="gelo" data-icon="../assets/icons/null.png">Gelo</option>
+                                <option value="magma" data-icon="../assets/icons/null.png">Magma</option>
+                                <option value="sangue" data-icon="../assets/icons/null.png">Sangue</option>
+                                <option value="metal" data-icon="../assets/icons/null.png">Metal</option>
+                                <option value="cristal" data-icon="../assets/icons/null.png">Cristal</option>
+                                <option value="som" data-icon="../assets/icons/null.png">Som</option>
+                                <option value="eter" data-icon="../assets/icons/null.png">Éter</option>
+                                <option value="criacao" data-icon="../assets/icons/null.png">Criação</option>
+                                <option value="vazio" data-icon="../assets/icons/null.png">Vazio</option>
+                            </select>
+                            <div class="select-preview">
+                                <img src="../assets/icons/null.png" alt="" class="select-icon" id="preview-elemento-primario">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="campo campo-select-com-imagem">
+                        <label for="elemento-secundario">Elemento Secundário</label>
+                        <div class="select-wrapper">
+                            <select id="elemento-secundario" class="select-com-imagem">
+                                <option value="">— Nenhum —</option>
+                                <option value="normal" data-icon="../assets/icons/null.png">Normal</option>
+                                <option value="fogo" data-icon="../assets/icons/null.png">Fogo</option>
+                                <option value="agua" data-icon="../assets/icons/null.png">Água</option>
+                                <option value="ar" data-icon="../assets/icons/null.png">Ar</option>
+                                <option value="terra" data-icon="../assets/icons/null.png">Terra</option>
+                                <option value="luz" data-icon="../assets/icons/null.png">Luz</option>
+                                <option value="sombra" data-icon="../assets/icons/null.png">Sombra</option>
+                                <option value="raio" data-icon="../assets/icons/null.png">Raio</option>
+                                <option value="lava" data-icon="../assets/icons/null.png">Lava</option>
+                                <option value="gelo" data-icon="../assets/icons/null.png">Gelo</option>
+                                <option value="magma" data-icon="../assets/icons/null.png">Magma</option>
+                                <option value="sangue" data-icon="../assets/icons/null.png">Sangue</option>
+                                <option value="metal" data-icon="../assets/icons/null.png">Metal</option>
+                                <option value="cristal" data-icon="../assets/icons/null.png">Cristal</option>
+                                <option value="som" data-icon="../assets/icons/null.png">Som</option>
+                                <option value="eter" data-icon="../assets/icons/null.png">Éter</option>
+                                <option value="criacao" data-icon="../assets/icons/null.png">Criação</option>
+                                <option value="vazio" data-icon="../assets/icons/null.png">Vazio</option>
+                            </select>
+                            <div class="select-preview">
+                                <img src="../assets/icons/null.png" alt="" class="select-icon" id="preview-elemento-secundario">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ATRIBUTOS BASE DA CLASSE -->
+            <section class="ficha-section">
+                <div class="section-title">
+                    <span class="section-ornament">◈</span>
+                    <h2>Atributos da Classe</h2>
+                </div>
+                <div class="atributos-classe-grid">
+                    <div class="atributo-classe">
+                        <span class="atributo-classe-label">Vida</span>
+                        <span class="atributo-classe-valor" id="classe-vida">—</span>
+                    </div>
+                    <div class="atributo-classe">
+                        <span class="atributo-classe-label">Defesa</span>
+                        <span class="atributo-classe-valor" id="classe-defesa">—</span>
+                    </div>
+                    <div class="atributo-classe">
+                        <span class="atributo-classe-label">Evasiva</span>
+                        <span class="atributo-classe-valor" id="classe-evasiva">—</span>
+                    </div>
+                    <div class="atributo-classe">
+                        <span class="atributo-classe-label">Precisão</span>
+                        <span class="atributo-classe-valor" id="classe-precisao">—</span>
+                    </div>
+                    <div class="atributo-classe">
+                        <span class="atributo-classe-label">Letalidade</span>
+                        <span class="atributo-classe-valor" id="classe-letalidade">—</span>
+                    </div>
+                    <div class="atributo-classe">
+                        <span class="atributo-classe-label">Penetração</span>
+                        <span class="atributo-classe-valor" id="classe-penetracao">—</span>
+                    </div>
+                    <div class="atributo-classe">
+                        <span class="atributo-classe-label">Tolerância</span>
+                        <span class="atributo-classe-valor" id="classe-tolerancia">—</span>
+                    </div>
+                    <div class="atributo-classe">
+                        <span class="atributo-classe-label">Dado de Dano</span>
+                        <span class="atributo-classe-valor" id="classe-dado">—</span>
+                    </div>
+                    <div class="atributo-classe">
+                        <span class="atributo-classe-label">Modificador</span>
+                        <span class="atributo-classe-valor" id="classe-modificador">—</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PERÍCIAS -->
+            <section class="ficha-section">
+                <div class="section-title">
+                    <span class="section-ornament">◈</span>
+                    <h2>Perícias</h2>
+                    <span class="pontos-pericias">Pontos: <strong id="pontos-restantes">7</strong></span>
+                </div>
+                <p class="pericias-descricao">Distribua 7 pontos entre as perícias (máximo +3). Bônus de Raça e Vínculo são aplicados automaticamente e podem ultrapassar o limite até +5.</p>
+
+                <div class="pericias-grid">
+                    <!-- FÍSICAS -->
+                    <div class="pericia-categoria">
+                        <h3 class="pericia-categoria-titulo">Físicas</h3>
+                        <div class="pericia">
+                            <label>Atletismo</label>
+                            <div class="pericia-valores">
+                                <span class="pericia-bonus" id="bonus-atletismo">+0</span>
+                                <input type="number" class="pericia-valor" data-pericia="Atletismo" value="0" min="-3" max="3">
+                                <span class="pericia-total" id="total-atletismo">+0</span>
+                            </div>
+                        </div>
+                        <div class="pericia">
+                            <label>Acrobacia</label>
+                            <div class="pericia-valores">
+                                <span class="pericia-bonus" id="bonus-acrobacia">+0</span>
+                                <input type="number" class="pericia-valor" data-pericia="Acrobacia" value="0" min="-3" max="3">
+                                <span class="pericia-total" id="total-acrobacia">+0</span>
+                            </div>
+                        </div>
+                        <div class="pericia">
+                            <label>Brutalidade</label>
+                            <div class="pericia-valores">
+                                <span class="pericia-bonus" id="bonus-brutalidade">+0</span>
+                                <input type="number" class="pericia-valor" data-pericia="Brutalidade" value="0" min="-3" max="3">
+                                <span class="pericia-total" id="total-brutalidade">+0</span>
+                            </div>
+                        </div>
+                        <div class="pericia">
+                            <label>Furtividade</label>
+                            <div class="pericia-valores">
+                                <span class="pericia-bonus" id="bonus-furtividade">+0</span>
+                                <input type="number" class="pericia-valor" data-pericia="Furtividade" value="0" min="-3" max="3">
+                                <span class="pericia-total" id="total-furtividade">+0</span>
+                            </div>
+                        </div>
+                        <div class="pericia">
+                            <label>Vigor</label>
+                            <div class="pericia-valores">
+                                <span class="pericia-bonus" id="bonus-vigor">+0</span>
+                                <input type="number" class="pericia-valor" data-pericia="Vigor" value="0" min="-3" max="3">
+                                <span class="pericia-total" id="total-vigor">+0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MÁGICAS -->
+                    <div class="pericia-categoria">
+                        <h3 class="pericia-categoria-titulo">Mágicas</h3>
+                        <div class="pericia">
+                            <label>Conhecimento</label>
+                            <div class="pericia-valores">
+                                <span class="pericia-bonus" id="bonus-conhecimento">+0</span>
+                                <input type="number" class="pericia-valor" data-pericia="Conhecimento" value="0" min="-3" max="3">
+                                <span class="pericia-total" id="total-conhecimento">+0</span>
+                            </div>
+                        </div>
+                        <div class="pericia">
+                            <label>Técnica</label>
+                            <div class="pericia-valores">
+                                <span class="pericia-bonus" id="bonus-tecnica">+0</span>
+                                <input type="number" class="pericia-valor" data-pericia="Tecnica" value="0" min="-3" max="3">
+                                <span class="pericia-total" id="total-tecnica">+0</span>
+                            </div>
+                        </div>
+                        <div class="pericia">
+                            <label>Controle</label>
+                            <div class="pericia-valores">
+                                <span class="pericia-bonus" id="bonus-controle">+0</span>
+                                <input type="number" class="pericia-valor" data-pericia="Controle" value="0" min="-3" max="3">
+                                <span class="pericia-total" id="total-controle">+0</span>
+                            </div>
+                        </div>
+                        <div class="pericia">
+                            <label>Encantamento</label>
+                            <div class="pericia-valores">
+                                <span class="pericia-bonus" id="bonus-encantamento">+0</span>
+                                <input type="number" class="pericia-valor" data-pericia="Encantamento" value="0" min="-3" max="3">
+                                <span class="pericia-total" id="total-encantamento">+0</span>
+                            </div>
+                        </div>
+                        <div class="pericia">
+                            <label>Sintonia</label>
+                            <div class="pericia-valores">
+                                <span class="pericia-bonus" id="bonus-sintonia">+0</span>
+                                <input type="number" class="pericia-valor" data-pericia="Sintonia" value="0" min="-3" max="3">
+                                <span class="pericia-total" id="total-sintonia">+0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SOCIAIS -->
+                    <div class="pericia-categoria">
+                        <h3 class="pericia-categoria-titulo">Sociais</h3>
+                        <div class="pericia">
+                            <label>Persuasão</label>
+                            <div class="pericia-valores">
+                                <span class="pericia-bonus" id="bonus-persuasao">+0</span>
+                                <input type="number" class="pericia-valor" data-pericia="Persuasao" value="0" min="-3" max="3">
+                                <span class="pericia-total" id="total-persuasao">+0</span>
+                            </div>
+                        </div>
+                        <div class="pericia">
+                            <label>Intimidação</label>
+                            <div class="pericia-valores">
+                                <span class="pericia-bonus" id="bonus-intimidacao">+0</span>
+                                <input type="number" class="pericia-valor" data-pericia="Intimidacao" value="0" min="-3" max="3">
+                                <span class="pericia-total" id="total-intimidacao">+0</span>
+                            </div>
+                        </div>
+                        <div class="pericia">
+                            <label>Enganação</label>
+                            <div class="pericia-valores">
+                                <span class="pericia-bonus" id="bonus-enganacao">+0</span>
+                                <input type="number" class="pericia-valor" data-pericia="Enganacao" value="0" min="-3" max="3">
+                                <span class="pericia-total" id="total-enganacao">+0</span>
+                            </div>
+                        </div>
+                        <div class="pericia">
+                            <label>Diplomacia</label>
+                            <div class="pericia-valores">
+                                <span class="pericia-bonus" id="bonus-diplomacia">+0</span>
+                                <input type="number" class="pericia-valor" data-pericia="Diplomacia" value="0" min="-3" max="3">
+                                <span class="pericia-total" id="total-diplomacia">+0</span>
+                            </div>
+                        </div>
+                        <div class="pericia">
+                            <label>Manipulação</label>
+                            <div class="pericia-valores">
+                                <span class="pericia-bonus" id="bonus-manipulacao">+0</span>
+                                <input type="number" class="pericia-valor" data-pericia="Manipulacao" value="0" min="-3" max="3">
+                                <span class="pericia-total" id="total-manipulacao">+0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BÉLICAS -->
+                    <div class="pericia-categoria">
+                        <h3 class="pericia-categoria-titulo">Bélicas</h3>
+                        <div class="pericia">
+                            <label>Pontaria</label>
+                            <div class="pericia-valores">
+                                <span class="pericia-bonus" id="bonus-pontaria">+0</span>
+                                <input type="number" class="pericia-valor" data-pericia="Pontaria" value="0" min="-3" max="3">
+                                <span class="pericia-total" id="total-pontaria">+0</span>
+                            </div>
+                        </div>
+                        <div class="pericia">
+                            <label>Tática</label>
+                            <div class="pericia-valores">
+                                <span class="pericia-bonus" id="bonus-tatica">+0</span>
+                                <input type="number" class="pericia-valor" data-pericia="Tatica" value="0" min="-3" max="3">
+                                <span class="pericia-total" id="total-tatica">+0</span>
+                            </div>
+                        </div>
+                        <div class="pericia">
+                            <label>Fortificação</label>
+                            <div class="pericia-valores">
+                                <span class="pericia-bonus" id="bonus-fortificacao">+0</span>
+                                <input type="number" class="pericia-valor" data-pericia="Fortificacao" value="0" min="-3" max="3">
+                                <span class="pericia-total" id="total-fortificacao">+0</span>
+                            </div>
+                        </div>
+                        <div class="pericia">
+                            <label>Sobrevivência</label>
+                            <div class="pericia-valores">
+                                <span class="pericia-bonus" id="bonus-sobrevivencia">+0</span>
+                                <input type="number" class="pericia-valor" data-pericia="Sobrevivencia" value="0" min="-3" max="3">
+                                <span class="pericia-total" id="total-sobrevivencia">+0</span>
+                            </div>
+                        </div>
+                        <div class="pericia">
+                            <label>Liderança</label>
+                            <div class="pericia-valores">
+                                <span class="pericia-bonus" id="bonus-lideranca">+0</span>
+                                <input type="number" class="pericia-valor" data-pericia="Lideranca" value="0" min="-3" max="3">
+                                <span class="pericia-total" id="total-lideranca">+0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MENTAIS -->
+                    <div class="pericia-categoria">
+                        <h3 class="pericia-categoria-titulo">Mentais</h3>
+                        <div class="pericia">
+                            <label>Percepção</label>
+                            <div class="pericia-valores">
+                                <span class="pericia-bonus" id="bonus-percepcao">+0</span>
+                                <input type="number" class="pericia-valor" data-pericia="Percepcao" value="0" min="-3" max="3">
+                                <span class="pericia-total" id="total-percepcao">+0</span>
+                            </div>
+                        </div>
+                        <div class="pericia">
+                            <label>Sanidade</label>
+                            <div class="pericia-valores">
+                                <span class="pericia-bonus" id="bonus-sanidade">+0</span>
+                                <input type="number" class="pericia-valor" data-pericia="Sanidade" value="0" min="-3" max="3">
+                                <span class="pericia-total" id="total-sanidade">+0</span>
+                            </div>
+                        </div>
+                        <div class="pericia">
+                            <label>Determinação</label>
+                            <div class="pericia-valores">
+                                <span class="pericia-bonus" id="bonus-determinacao">+0</span>
+                                <input type="number" class="pericia-valor" data-pericia="Determinacao" value="0" min="-3" max="3">
+                                <span class="pericia-total" id="total-determinacao">+0</span>
+                            </div>
+                        </div>
+                        <div class="pericia">
+                            <label>Intuição</label>
+                            <div class="pericia-valores">
+                                <span class="pericia-bonus" id="bonus-intuicao">+0</span>
+                                <input type="number" class="pericia-valor" data-pericia="Intuicao" value="0" min="-3" max="3">
+                                <span class="pericia-total" id="total-intuicao">+0</span>
+                            </div>
+                        </div>
+                        <div class="pericia">
+                            <label>Memória</label>
+                            <div class="pericia-valores">
+                                <span class="pericia-bonus" id="bonus-memoria">+0</span>
+                                <input type="number" class="pericia-valor" data-pericia="Memoria" value="0" min="-3" max="3">
+                                <span class="pericia-total" id="total-memoria">+0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- HABILIDADES -->
+            <section class="ficha-section">
+                <div class="section-title">
+                    <span class="section-ornament">◈</span>
+                    <h2>Habilidades</h2>
+                    <span class="habilidades-contador">Selecionadas: <strong id="habilidades-selecionadas">0</strong>/5</span>
+                </div>
+                <p class="habilidades-descricao">Escolha até 5 habilidades. <strong>Pelo menos 1 deve ser racial.</strong></p>
+
+                <div class="habilidades-container">
+                    <div class="habilidades-categoria">
+                        <h3 class="habilidades-categoria-titulo">🏷️ Habilidades Raciais</h3>
+                        <div id="habilidades-raciais" class="habilidades-grid">
+                            <p class="habilidades-vazio">Selecione uma raça para ver as habilidades.</p>
+                        </div>
+                    </div>
+                    <div class="habilidades-categoria">
+                        <h3 class="habilidades-categoria-titulo">⚔️ Habilidades Normais</h3>
+                        <div id="habilidades-normais" class="habilidades-grid">
+                            <p class="habilidades-vazio">Selecione uma classe para ver as habilidades.</p>
+                        </div>
+                    </div>
+                    <div class="habilidades-categoria">
+                        <h3 class="habilidades-categoria-titulo">⭐ Habilidades Especiais</h3>
+                        <div id="habilidades-especiais" class="habilidades-grid">
+                            <p class="habilidades-vazio">Selecione uma classe para ver as habilidades.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EQUIPAMENTOS -->
+            <section class="ficha-section">
+                <div class="section-title">
+                    <span class="section-ornament">◈</span>
+                    <h2>Equipamentos</h2>
+                    <button class="btn-equipamento-add" id="btn-equipamento-add">+ Adicionar</button>
+                </div>
+                <p class="equipamentos-descricao">Adicione seus equipamentos. Cada card pode conter texto e imagens.</p>
+                <div id="equipamentos-container" class="equipamentos-grid">
+                    <p class="equipamentos-vazio">Nenhum equipamento adicionado. Clique em "+ Adicionar" para começar.</p>
+                </div>
+            </section>
+
+            <!-- HISTÓRIA -->
+            <section class="ficha-section">
+                <div class="section-title">
+                    <span class="section-ornament">◈</span>
+                    <h2>História</h2>
+                </div>
+                <p class="historia-descricao">Conte a história do seu personagem, suas origens e motivações.</p>
+                <div class="campo-textarea">
+                    <textarea id="historia" rows="10" placeholder="Escreva aqui a história do seu personagem..."></textarea>
+                </div>
+            </section>
+
+            <!-- OBSERVAÇÕES -->
+            <section class="ficha-section">
+                <div class="section-title">
+                    <span class="section-ornament">◈</span>
+                    <h2>Observações</h2>
+                </div>
+                <p class="observacoes-descricao">Anotações gerais, objetivos, relacionamentos, etc.</p>
+                <div class="campo-textarea">
+                    <textarea id="observacoes" rows="6" placeholder="Anotações importantes sobre seu personagem..."></textarea>
+                </div>
+            </section>
+
+            <!-- BOTÕES DE AÇÃO -->
+            <div class="ficha-acoes">
+                <button class="btn" id="btn-salvar">Salvar Ficha</button>
+                <button class="btn" id="btn-carregar">Carregar Ficha</button>
+                <button class="btn" id="btn-exportar">Exportar</button>
+                <button class="btn" id="btn-importar">Importar</button>
+                <button class="btn btn-danger" id="btn-limpar">Limpar</button>
+            </div>
+
+            <!-- BANNER DO SIMULADOR -->
+            <div class="simulador-banner" style="margin-top: 2rem; padding: 1.5rem; background: linear-gradient(135deg, #0A1628 0%, #1A2A4A 100%); border-radius: 12px; border: 2px solid #8b0000; text-align: center;">
+                <p style="font-family: 'Cinzel', serif; color: #c9a84c; font-size: 1.2rem; margin: 0;">
+                    ⚔️ Teste suas estratégias no <strong>Simulador de Combate</strong>!
+                </p>
+                <p style="font-family: 'Cinzel', serif; color: #8aa0b8; font-size: 0.85rem; margin: 0.5rem 0;">
+                    Importe suas fichas, configure inimigos e descubra o DPR do seu grupo.
+                </p>
+                <a href="simulador.html" class="btn" style="display: inline-block; margin-top: 0.5rem; font-size: 0.9rem; padding: 0.6rem 2rem;">
+                    ⚔️ Acessar Simulador
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p><strong>Eldar Atlas</strong> — O guia do mundo dos Invocadores</p>
+            <p class="footer-copy">2026 · Todos os direitos reservados aos que ousam explorar.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <!-- Parser (necessário para importar fichas TXT) -->
+    <script src="../js/config.js"></script>
+    <script src="../js/parser.js"></script>
+    
+    <!-- Sistema de fichas -->
+    <script src="../js/ficha.js"></script>
+    <script src="../js/fichas-app.js"></script>
+    <script src="../js/habilidades.js"></script>
+
+    <!-- Header visibility -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const header = document.getElementById('main-header');
+            if (header) {
+                setTimeout(function() {
+                    header.classList.add('visible');
+                }, 100);
+            }
+        });
+    </script>
+
+</body>
+
+</html>

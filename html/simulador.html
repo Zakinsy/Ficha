@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power Eyes - Simulador de Combate</title>
+
+    <!-- Google Fonts - Cinzel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+    <link rel="shortcut icon" type="image/png" href="../assets/icons/favicon.png">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/simulador.css">
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header id="main-header">
+        <div class="container">
+            <div class="logo">
+                <img src="../assets/icons/logo.png" alt="Eldar Atlas" class="logo-icon">
+                <div>
+                    <h1>Eldar Atlas</h1>
+                    <span class="subtitle">O guia do mundo dos Invocadores</span>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="#">Mapas</a></li>
+                    <li><a href="#">Raças</a></li>
+                    <li><a href="#">Classes</a></li>
+                    <li><a href="fichas.html">Fichas</a></li>
+                    <li><a href="simulador.html" class="active">Simulador</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+    <main class="simulador-page">
+
+        <!-- CABEÇALHO DO SIMULADOR -->
+        <div class="simulador-header">
+            <div class="container">
+                <div class="simulador-header-content">
+                    <div class="simulador-header-ornament">⚔️</div>
+                    <h1>SIMULADOR DE COMBATE</h1>
+                    <p>Power Eyes — Teste suas estratégias e otimize sua party</p>
+                    <div class="simulador-header-divider"></div>
+                    <div class="simulador-header-info">
+                        <span>🎯 DPR Calculator</span>
+                        <span>📊 Análise por Defesa</span>
+                        <span>💡 Recomendações</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTEÚDO -->
+        <div class="container">
+            <div class="simulador-container">
+
+                <!-- ===== COLUNA ESQUERDA: CONFIGURAÇÃO ===== -->
+                <div class="simulador-coluna simulador-coluna-esquerda">
+
+                    <!-- IMPORTAÇÃO DE FICHAS -->
+                    <div class="simulador-card">
+                        <div class="simulador-card-header">
+                            <span class="simulador-card-icon">📥</span>
+                            <h3>Importar Fichas</h3>
+                            <span class="simulador-card-badge">Power Eyes</span>
+                        </div>
+                        <div class="simulador-card-body">
+                            <!-- Opção 1: Upload de Arquivo -->
+                            <div class="import-upload-area">
+                                <label for="ficha-upload" class="import-upload-btn">
+                                    📂 Selecionar Arquivo
+                                    <input type="file" id="ficha-upload" accept=".txt,.json">
+                                </label>
+                                <span class="import-upload-hint" id="arquivo-selecionado">Nenhum arquivo selecionado</span>
+                            </div>
+
+                            <div class="import-divider">
+                                <span>OU</span>
+                            </div>
+
+                            <!-- Opção 2: Colar Texto -->
+                            <div class="import-area">
+                                <textarea id="ficha-texto" placeholder="Ou cole aqui o texto da ficha do personagem..."></textarea>
+                            </div>
+                            <div class="import-actions">
+                                <button class="btn-gold" id="btn-importar">📥 Importar</button>
+                                <button class="btn-outline" id="btn-limpar-texto">🗑️ Limpar</button>
+                            </div>
+                            <p class="simulador-hint">
+                                💡 Você pode importar arquivos <strong>.txt</strong> ou <strong>.json</strong> 
+                                gerados pelo sistema de fichas, ou colar o texto diretamente.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- PARTY -->
+                    <div class="simulador-card">
+                        <div class="simulador-card-header">
+                            <span class="simulador-card-icon">👥</span>
+                            <h3>Party</h3>
+                            <span class="simulador-card-badge" id="contador-party">0</span>
+                        </div>
+                        <div class="simulador-card-body">
+                            <div class="party-list" id="lista-party">
+                                <div class="party-empty">
+                                    <p>Nenhum personagem na party.</p>
+                                    <p style="font-size: 0.8rem; opacity: 0.6;">Importe fichas para começar.</p>
+                                </div>
+                            </div>
+                            <div class="party-actions">
+                                <button class="btn-danger" id="btn-limpar-party">🗑️ Limpar Party</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- INIMIGO -->
+                    <div class="simulador-card">
+                        <div class="simulador-card-header">
+                            <span class="simulador-card-icon">👹</span>
+                            <h3>Inimigo</h3>
+                            <span class="simulador-card-badge">Alvo</span>
+                        </div>
+                        <div class="simulador-card-body">
+                            <div class="inimigo-config">
+                                <div class="campo-full">
+                                    <label for="inimigo-nome">Nome do Inimigo</label>
+                                    <input type="text" id="inimigo-nome" placeholder="Ex: Boss, Dragão, Goblin...">
+                                </div>
+                                <div>
+                                    <label for="inimigo-defesa">Defesa</label>
+                                    <input type="number" id="inimigo-defesa" value="6" min="0" max="30">
+                                </div>
+                                <div>
+                                    <label for="inimigo-evasiva">Evasiva</label>
+                                    <input type="number" id="inimigo-evasiva" value="8" min="0" max="30">
+                                </div>
+                                <div class="campo-full">
+                                    <label for="inimigo-vida">Vida</label>
+                                    <input type="number" id="inimigo-vida" value="70" min="1" max="9999">
+                                </div>
+                                <div class="campo-full">
+                                    <label for="inimigo-template">Template (pré-configurado)</label>
+                                    <select id="inimigo-template">
+                                        <option value="">-- Selecione um template --</option>
+                                    </select>
+                                </div>
+                                <div class="campo-full" style="text-align: center; margin-top: 0.3rem;">
+                                    <button class="btn-outline btn-sm" id="btn-aplicar-template">📋 Aplicar Template</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BOTÃO SIMULAR -->
+                    <button class="btn-simular" id="btn-simular">
+                        ⚔️ SIMULAR COMBATE
+                    </button>
+                    <p class="simulador-shortcut">⌨️ Ctrl + Enter para simular</p>
+
+                </div>
+
+                <!-- ===== COLUNA DIREITA: RESULTADOS ===== -->
+                <div class="simulador-coluna simulador-coluna-direita">
+
+                    <!-- RESULTADOS -->
+                    <div class="simulador-card" style="grid-column: 1 / -1;">
+                        <div class="simulador-card-header">
+                            <span class="simulador-card-icon">📊</span>
+                            <h3>Resultados</h3>
+                            <span class="simulador-card-badge" id="status-resultado">Aguardando</span>
+                        </div>
+                        <div class="simulador-card-body" id="resultados">
+                            <div class="party-empty">
+                                <p>Nenhum resultado para exibir.</p>
+                                <p style="font-size: 0.8rem; opacity: 0.6;">
+                                    Configure o inimigo e clique em "Simular Combate".
+                                </p>
+                                <p style="font-size: 0.8rem; opacity: 0.4; margin-top: 0.5rem;">
+                                    Ou pressione Ctrl + Enter
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AÇÕES -->
+                    <div class="simulador-acoes">
+                        <button class="btn-gold btn-sm" id="btn-copiar">📋 Copiar Relatório</button>
+                        <button class="btn-outline btn-sm" id="btn-baixar">📥 Baixar TXT</button>
+                        <button class="btn-outline btn-sm" id="btn-exportar-csv">📊 Exportar CSV</button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <p><strong>Eldar Atlas</strong> — O guia do mundo dos Invocadores</p>
+            <p class="footer-copy">2026 · Todos os direitos reservados aos que ousam explorar.</p>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <!-- Configuração (primeiro) -->
+    <script src="../js/config.js"></script>
+
+    <!-- Dados de habilidades (do sistema de fichas) -->
+    <script src="../js/habilidades.js"></script>
+
+    <!-- Parser -->
+    <script src="../js/parser.js"></script>
+
+    <!-- Motor de Combate -->
+    <script src="../js/combate.js"></script>
+
+    <!-- UI -->
+    <script src="../js/ui.js"></script>
+
+    <!-- Coleta -->
+    <script src="../js/coleta.js"></script>
+
+    <!-- Inicialização -->
+    <script>
+        // Aguardar todos os scripts carregarem
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Power Eyes - Simulador de Combate');
+            console.log('📦 Versão:', window.CONFIG?.VERSAO || '1.0.0');
+            console.log('✅ Inicializando...');
+            
+            // Iniciar UI
+            if (typeof iniciarUI === 'function') {
+                iniciarUI();
+            } else {
+                console.error('❌ UI não encontrada. Verifique se o arquivo ui.js foi carregado.');
+            }
+            
+            // Mostrar header
+            const header = document.getElementById('main-header');
+            if (header) {
+                setTimeout(function() {
+                    header.classList.add('visible');
+                }, 100);
+            }
+        });
+    </script>
+
+</body>
+
+</html>
